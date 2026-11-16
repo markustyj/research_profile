@@ -15,8 +15,7 @@
 html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 body {
   margin: 0;
-  background: linear-gradient(90deg, transparent 0, transparent calc(100% - 1px), rgba(26, 35, 44, 0.025) calc(100% - 1px)), var(--paper);
-  background-size: 32px 100%;
+  background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
   font-size: 16px;
@@ -151,6 +150,13 @@ footer { display: flex; justify-content: space-between; gap: 24px; padding: 22px
 .js .reveal.pending { opacity: 0; transform: translateY(14px); transition: opacity 500ms ease, transform 500ms ease; }
 .js .reveal.pending.visible { opacity: 1; transform: translateY(0); }
 
+@media (min-width: 721px) and (prefers-reduced-motion: no-preference) {
+  .parallax-enabled .portrait {
+    box-shadow: 10px 10px 0 var(--accent-soft);
+    transform: translate3d(0, var(--portrait-offset, 0px), 0);
+  }
+}
+
 @media (max-width: 960px) {
   nav { gap: 16px; }
   .page-shell { grid-template-columns: 220px minmax(0, 1fr); gap: 50px; }
@@ -196,5 +202,5 @@ footer { display: flex; justify-content: space-between; gap: 24px; padding: 22px
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .reveal, .js .reveal.pending { opacity: 1; transform: none; transition: none; }
 }

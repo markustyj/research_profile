@@ -7,6 +7,42 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelector("#year").textContent = new Date().getFullYear();
 
+  const root = document.documentElement;
+  const parallaxMedia = window.matchMedia(
+    "(min-width: 721px) and (prefers-reduced-motion: no-preference)",
+  );
+  let parallaxFrame = null;
+
+  const updateParallax = () => {
+    const scroll = Math.max(0, window.scrollY);
+    root.style.setProperty("--portrait-offset", `${-Math.min(scroll / 60, 10)}px`);
+    parallaxFrame = null;
+  };
+
+  const scheduleParallax = () => {
+    if (parallaxFrame === null) {
+      parallaxFrame = window.requestAnimationFrame(updateParallax);
+    }
+  };
+
+  const syncParallax = () => {
+    root.classList.toggle("parallax-enabled", parallaxMedia.matches);
+    window.removeEventListener("scroll", scheduleParallax);
+    if (parallaxFrame !== null) {
+      window.cancelAnimationFrame(parallaxFrame);
+      parallaxFrame = null;
+    }
+    if (parallaxMedia.matches) {
+      updateParallax();
+      window.addEventListener("scroll", scheduleParallax, { passive: true });
+    } else {
+      root.style.removeProperty("--portrait-offset");
+    }
+  };
+
+  parallaxMedia.addEventListener("change", syncParallax);
+  syncParallax();
+
   const setPreviewHeight = (details, height) => {
     details.closest(".publication-with-preview").style.setProperty(
       "--publication-preview-height",

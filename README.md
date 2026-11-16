@@ -23,7 +23,7 @@ Open `http://localhost:4173`.
 - [patents.html](patents.html) — filed patents with inventors, filing dates, and status
 - [experience.html](experience.html) — professional experience and education
 - `styles.css` — responsive academic layout and motion
-- `script.js` — icons, current year, figure sizes, news scroll fades, and scroll reveals
+- `script.js` — icons, current year, figure sizes, news scroll fades, scroll reveals, and parallax
 - `assets/yongjian-tang.jpg` — public Google Scholar portrait
 - [assets/agent4re-overview.png](assets/agent4re-overview.png) — Agent4RE overview (Figure 1)
 - [assets/agent4cs-overview.png](assets/agent4cs-overview.png) - Agent4CS overview (Figure 1)
@@ -37,6 +37,19 @@ entry on both pages.
 
 Yongjian Tang's name is bold in all author lists. Small tags below the venue
 mark his first-author and corresponding-author roles.
+
+## Motion
+
+On viewports wider than 720px, the portrait gently lifts by up to 10px with
+a teal backing against a plain background.
+Text, navigation, and publication figures stay in their normal layout.
+The effect uses passive scroll events and a single scheduled animation frame,
+with no animation dependency or continuous idle animation.
+
+Parallax is disabled on mobile and when `prefers-reduced-motion: reduce` is
+enabled, including changes made while the page is open. Reduced motion also
+disables scroll reveals and smooth scrolling. Without JavaScript, the layout
+remains static and all content stays readable.
 
 The Agent4RE preview is Figure 1 from
 [Tang, Li, and Runkler's paper](https://arxiv.org/abs/2610.10628), used under
